@@ -10,12 +10,17 @@ plugins {
 
 android {
     namespace = "org.simonolander.horloge"
-    compileSdk = 36
+    compileSdk {
+        version =
+            release(37) {
+                minorApiLevel = 2
+            }
+    }
 
     defaultConfig {
         applicationId = "org.simonolander.horloge"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 6
         versionName = "6.0"
 
@@ -35,12 +40,12 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
     kotlin {
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_1_8)
+            jvmTarget.set(JvmTarget.JVM_11)
             optIn.add("androidx.compose.material3.ExperimentalMaterial3Api")
         }
     }
@@ -55,27 +60,27 @@ android {
 }
 
 dependencies {
-    implementation("androidx.core:core-ktx:1.17.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.10.0")
-    implementation("androidx.activity:activity-compose:1.12.4")
-    implementation(platform("androidx.compose:compose-bom:2026.02.00"))
+    implementation("androidx.core:core-ktx:1.20.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.1")
+    implementation("androidx.activity:activity-compose:1.13.1")
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core") // This is perhaps deprecated, and the suggestion is to import the drawables you need. See https://fonts.google.com/icons
-    implementation("androidx.navigation:navigation-compose:2.9.7")
-    implementation("app.cash.sqldelight:android-driver:2.2.1")
-    implementation("app.cash.sqldelight:coroutines-extensions:2.2.1")
+    implementation("androidx.navigation:navigation-compose:2.10.2")
+    implementation("app.cash.sqldelight:android-driver:2.4.1")
+    implementation("app.cash.sqldelight:coroutines-extensions:2.4.1")
 
-    implementation(platform("io.insert-koin:koin-bom:4.1.1"))
+    implementation(platform("io.insert-koin:koin-bom:4.2.2"))
     implementation("io.insert-koin:koin-android")
     implementation("io.insert-koin:koin-androidx-compose")
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
-    androidTestImplementation(platform("androidx.compose:compose-bom:2026.02.00"))
+    androidTestImplementation(platform("androidx.compose:compose-bom:2026.12.00"))
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
