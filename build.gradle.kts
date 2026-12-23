@@ -2,6 +2,5 @@
 plugins {
     id("app.cash.sqldelight") version "2.4.1" apply false
     id("com.android.application") version "9.5.0" apply false
-    id("org.jetbrains.kotlin.android") version "2.5.0" apply false
     id("org.jetbrains.kotlin.plugin.compose") version "2.5.0" apply false
 }
