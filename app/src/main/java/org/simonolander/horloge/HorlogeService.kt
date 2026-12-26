@@ -40,7 +40,7 @@ class HorlogeService : Service() {
             startForeground(chime)
             scheduleChime(chime)
         }
-        return START_STICKY
+        return START_REDELIVER_INTENT
     }
 
     private fun getChime(intent: Intent): Chime =
