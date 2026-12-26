@@ -10,6 +10,14 @@ The app provides a range of sounds to choose from, including guitar strings to c
 
 Horloge integrates with other media on your device, allowing you to play your chimes alongside podcasts or music.
 
+## Tests
+
+CI runs all tests on pull requests and on pushes to `master`. To run them locally:
+
+- Unit tests: `./gradlew test`
+- Instrumented tests, on an emulator that Gradle downloads and manages: `./gradlew pixel6Api37DebugAndroidTest`
+- Instrumented tests, on a connected device: `./gradlew connectedDebugAndroidTest`
+
 ## Release
 
 - Update versions in [build.gradle.kts](build.gradle.kts)

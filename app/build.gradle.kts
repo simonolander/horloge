@@ -1,3 +1,4 @@
+import com.android.build.api.dsl.ManagedVirtualDevice
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -54,6 +55,18 @@ android {
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+    testOptions {
+        managedDevices {
+            localDevices {
+                create("pixel6Api37") {
+                    device = "Pixel 6"
+                    sdkVersion = 37
+                    systemImageSource = "aosp-atd"
+                    pageAlignment = ManagedVirtualDevice.PageAlignment.FORCE_4KB_PAGES
+                }
+            }
         }
     }
 }
